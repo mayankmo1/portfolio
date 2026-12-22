@@ -1,0 +1,40 @@
+/* System layer: technical labeling + motion states. Loaded after each page's own styles. */
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,0,1)}
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+body{counter-reset:sec fig}
+
+/* Navigation: drawing-sheet labels */
+header{transition:transform .5s var(--ease)}
+header.hide{transform:translateY(-100%)}
+nav a{font-family:var(--mono);font-size:clamp(10px,1vw,12px);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);padding:17px 10px 15px;transition:color .25s}
+nav a:first-child{color:#fff}
+nav a:hover,nav a.on{color:#fff}
+nav a.on{box-shadow:inset 0 -1px 0 #fff}
+nav a.nav-aero,nav a.nav-aero:hover{color:#000}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:#fff;transform-origin:0 50%;transform:scaleX(0);z-index:10;pointer-events:none}
+
+/* Section and figure indexing */
+.sec-h{counter-increment:sec}
+.sec-h h2::before{content:counter(sec,decimal-leading-zero);display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--soft);margin-bottom:16px}
+figure{counter-increment:fig}
+figcaption::before{content:"FIG " counter(fig,decimal-leading-zero);font:500 11px/1 var(--mono);letter-spacing:.08em;color:#fff;margin-right:10px;vertical-align:1px}
+
+/* Monospace for metadata, never for reading text */
+.meta,.seq-h span,.hl small,.tag,.promo small,.cbar-l{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;line-height:1.6}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.figs strong,.k4 strong,td.n,table{font-variant-numeric:tabular-nums}
+.who{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+
+/* Hero name */
+.lead span.nm{display:block;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0;line-height:inherit}
+
+/* Motion states (only when motion is on) */
+html.m:not(.ready) .lead,html.m:not(.ready) .who{opacity:0}
+html.m .sec-h>*,html.m h3{border-bottom-color:transparent;position:relative}
+html.m .sec-h>*::after,html.m h3::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--rule);transform:scaleX(var(--s,1));transform-origin:0 50%}
+html.m .wip-h h3::after{display:none}
+.figs strong span.cv,.figs strong span.cvw,.k4 strong span.cv,.k4 strong span.cvw{font:inherit;color:inherit;letter-spacing:inherit;display:inline}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.figs.hl{grid-template-columns:1fr!important;gap:28px}.who{font-size:12px}}

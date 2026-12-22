@@ -57,28 +57,34 @@
 
   const ease = 'expo.out';
 
-  // Hero: name rises out of a mask, then the supporting lines
-  const lead = d.querySelector('.lead');
-  const tl = gsap.timeline({ defaults: { ease } });
-  if (lead) {
-    const tn = [...lead.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-    let nm = null;
-    if (tn) { nm = d.createElement('span'); nm.className = 'nm'; nm.textContent = tn.textContent.trim(); lead.replaceChild(nm, tn); }
-    const sub = lead.querySelector('span:not(.nm)');
-    if (nm && window.SplitText) {
-      const split = SplitText.create(nm, { type: 'chars,lines', mask: 'lines', aria: 'auto' });
-      tl.from(split.chars, { yPercent: 110, duration: 1.2, stagger: 0.022 }, 0.1);
-    } else if (nm) tl.from(nm, { y: 40, autoAlpha: 0, duration: 1.1 }, 0.1);
-    if (sub) tl.from(sub, { y: 16, autoAlpha: 0, duration: 1 }, 0.55);
-  }
-  const who = d.querySelector('.who');
-  if (who) tl.from(who, { y: 14, autoAlpha: 0, duration: 1 }, 0.7);
-  const heroFigs = d.querySelectorAll('.hero .figs > div');
-  if (heroFigs.length) tl.from(heroFigs, { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.85);
-  H.classList.add('ready');
+  // Hero: name rises out of a mask, then the supporting lines.
+  // Wait for the webfont (at most 500 ms) so the letters are split once, in the right font.
+  const startHero = () => {
+    const lead = d.querySelector('.lead');
+    const tl = gsap.timeline({ defaults: { ease } });
+    if (lead) {
+      const tn = [...lead.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      let nm = null;
+      if (tn) { nm = d.createElement('span'); nm.className = 'nm'; nm.textContent = tn.textContent.trim(); lead.replaceChild(nm, tn); }
+      const sub = lead.querySelector('span:not(.nm)');
+      if (nm && window.SplitText) {
+        const split = SplitText.create(nm, { type: 'chars,lines', mask: 'lines', aria: 'auto' });
+        tl.from(split.chars, { yPercent: 110, duration: 1.2, stagger: 0.022 }, 0.1);
+      } else if (nm) tl.from(nm, { y: 40, autoAlpha: 0, duration: 1.1 }, 0.1);
+      if (sub) tl.from(sub, { y: 16, autoAlpha: 0, duration: 1 }, 0.55);
+    }
+    const who = d.querySelector('.who');
+    if (who) tl.from(who, { y: 14, autoAlpha: 0, duration: 1 }, 0.7);
+    const heroFigs = d.querySelectorAll('.hero .figs > div');
+    if (heroFigs.length) tl.from(heroFigs, { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.85);
+    H.classList.add('ready');
+    ScrollTrigger.refresh();
+  };
+  const fontsReady = d.fonts && d.fonts.ready ? Promise.race([d.fonts.ready, new Promise(r => setTimeout(r, 500))]) : Promise.resolve();
+  fontsReady.then(startHero);
 
   const cover = d.querySelector('.cover');
-  if (cover) gsap.fromTo(cover, { backgroundPositionY: '40%' }, { backgroundPositionY: '75%', ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
+  if (cover) gsap.fromTo(cover, { '--py': '0px' }, { '--py': '90px', ease: 'none', scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: true } });
 
   // Rules draw left to right as their headings arrive
   d.querySelectorAll('.sec-h, h3').forEach(h => {
@@ -98,12 +104,18 @@
     onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease, stagger: 0.06, overwrite: true })
   });
 
-  // Images open from a slight inset, like a shutter
-  d.querySelectorAll('figure img, .seq img').forEach(img => {
+  // Images fade in only once they have actually loaded (no empty box, then a pop).
+  // Opacity and transform only, so the browser never repaints the image.
+  d.querySelectorAll('figure img, .seq img, .work img').forEach(img => {
     if (inHero(img)) return;
-    gsap.fromTo(img, { clipPath: 'inset(3% 3% 3% 3%)', scale: 1.03 }, {
-      clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1, ease,
-      scrollTrigger: { trigger: img, start: 'top 90%', once: true }
+    gsap.set(img, { opacity: 0, scale: 1.03 });
+    const show = () => gsap.to(img, { opacity: 1, scale: 1, duration: 0.9, ease, overwrite: true });
+    ScrollTrigger.create({
+      trigger: img, start: 'top 95%', once: true,
+      onEnter: () => {
+        if (img.complete && img.naturalWidth) show();
+        else { img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true }); setTimeout(show, 2000); }
+      }
     });
   });
 

@@ -17,8 +17,8 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Mayank Mohapatra aerodynamics portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/team.webp" as="image" fetchpriority="high">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#8c8c8c;--line:#333;--rule:#5a5a5a;--tint:#141414;--acc:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +39,8 @@ nav{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,m
 nav a{display:block;border-left:1px solid var(--rule);padding:14px 10px 12px;color:#fff;text-decoration:none;font-size:clamp(13px,1.5vw,18px);font-weight:500;line-height:1.2}
 nav a:hover{color:var(--soft)}
 .hero{padding-top:clamp(28px,4vw,56px)}
-.cover{position:relative;min-height:min(78vh,760px);display:grid;align-items:center;padding:clamp(80px,12vw,160px) max(4vw,16px) clamp(48px,7vw,96px);background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,#000),url("img/team.webp") center 40%/cover no-repeat}
+.cover{position:relative;isolation:isolate;overflow:hidden;min-height:min(78vh,760px);display:grid;align-items:center;padding:clamp(80px,12vw,160px) max(4vw,16px) clamp(48px,7vw,96px);background:#000}
+.cover::before{content:"";position:absolute;inset:-90px 0 0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,#000),url("img/team.webp") center 40%/cover no-repeat;transform:translate3d(0,var(--py,0px),0);will-change:transform}
 .cover .lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .cover .lead span{color:#d0d0d0}
 .cover .who{color:#c4c4c4;margin-bottom:0}
@@ -123,15 +124,15 @@ footer{padding-top:clamp(64px,9vw,120px)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:10px 8px}.figs,.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h{gap:8px}.sec-h>*{border:0;padding:0}.sec-h>:last-child{border-bottom:1px solid var(--rule);padding-bottom:10px}.three{grid-template-columns:minmax(0,1fr)}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-c,.hm-r{font-size:11px}}
 </style>
-<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},2500)}</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},1200)}</script>
 <link rel="stylesheet" href="css/system.css">
 </head>
 <body>
-<header><nav><a href="../">Mayank Mohapatra</a><a href="#front-wing">Front wing</a><a href="#attitudes">Vehicle attitudes</a><a href="#endplates">Rear wing</a><a href="#manufacturing">Manufacturing</a><a href="#contact">Contact</a></nav></header>
+<header><nav><a class="back" href="../">← Engineering portfolio</a><a href="#front-wing">Front wing</a><a href="#attitudes">Vehicle attitudes</a><a href="#endplates">Rear wing</a><a href="#manufacturing">Manufacturing</a><a href="#contact">Contact</a></nav></header>
 
 <section class="cover" id="top" role="img" aria-label="The Illini Electric Motorsports team with car 92 on the track, darkened behind the title"><div class="in">
  <h1 class="lead">Mayank Mohapatra<span>Aerodynamics portfolio</span></h1>
- <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="resume.pdf">Resume (PDF)</a> · <a href="../">Engineering portfolio ↗</a></p>
+ <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="resume.pdf">Resume (PDF)</a> · <a href="../">← Engineering portfolio</a></p>
 </div></section>
 
 <section class="band hero"><div class="in">
@@ -302,11 +303,12 @@ footer{padding-top:clamp(64px,9vw,120px)}
    <li>Dry-carbon resin transfer molding, and prepreg layups with vacuum bagging and a heated double cure, then waterjet trimming.</li>
    <li>3D-printed molds for the louvres, bubble and Gurney flap, and a printed angle jig nested in the endplates for alignment.</li>
   </ul>
+ <a class="next back" href="../"><i>←</i><small>Back to</small><b>Engineering portfolio</b></a>
 </div></section>
 
 <footer class="band" id="contact"><div class="in">
  <div class="fcols">
-  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="resume.pdf">Resume (PDF)</a></li><li><a href="../">Engineering portfolio ↗</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="resume.pdf">Resume (PDF)</a></li><li><a href="../">← Engineering portfolio</a></li></ul></div>
   <div><h4>Education</h4><ul><li>B.S. Mechanical Engineering</li><li>University of Illinois Urbana-Champaign</li><li>GPA 3.98 · Dec 2028</li></ul></div>
   <div><h4>Projects</h4><ul><li><a href="#front-wing">Front wing</a></li><li><a href="#attitudes">Vehicle attitudes</a></li><li><a href="#endplates">Rear wing endplates</a></li><li><a href="#manufacturing">Manufacturing</a></li></ul></div>
   <div><h4>Tools</h4><ul><li>PTC Creo</li><li>Star-CCM+</li><li>MoTeC i2 Pro</li></ul></div>

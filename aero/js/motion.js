@@ -46,6 +46,7 @@
 
   // Smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync
   const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -60 } });
+  window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);

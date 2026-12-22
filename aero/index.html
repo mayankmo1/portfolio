@@ -81,6 +81,22 @@ tr:not(.hi) td{color:#d4d4d4}
 .cbar-t{font-weight:500;margin-bottom:6px}
 .cbar i{display:block;height:14px;border-radius:0;background:linear-gradient(90deg,#1b1b8a,#2a3cf2 14%,#38a8f5 30%,#86e6f2 42%,#b4e6a2 52%,#f4ea4c 62%,#f5a332 76%,#dc2f1d 88%,#6e1410)}
 .cbar-l{display:flex;justify-content:space-between;margin-top:4px;color:var(--soft);font-variant-numeric:tabular-nums}
+.philo{border-left:2px solid #fff;padding:2px 0 2px 20px;margin:28px 0 32px}.philo small{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#a6a6a6}.philo p{font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin:8px 0 12px}.philo ul{margin:0;padding-left:18px}
+.philo .res{font-size:inherit;line-height:1.5;margin:14px 0 0}
+.xcpt{margin:20px 0 14px}
+.xc-stage{max-width:min(100%,calc((100vh - 330px)*1.683));margin:0 auto;min-width:min(100%,300px)}
+.xc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}.xc-name{font-size:18px;font-weight:500}
+.xc-hint{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#a6a6a6;display:none}
+.xc-view{position:relative;aspect-ratio:1360/808;background:#7a0000}.xc-view img,.xc-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.xc-view canvas{opacity:0}.xcpt.live canvas{opacity:1}
+.xcpt input{display:block;width:100%;margin:12px 0 10px;accent-color:#fff;height:20px;cursor:ew-resize}
+.xc-stops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.xc-stops button{font:500 13px/1.2 inherit;font-family:inherit;color:#b4b4b4;background:none;border:1px solid #444;border-radius:0;padding:10px 4px;min-height:40px;cursor:pointer}
+.xc-stops button:hover{color:#fff;border-color:#8c8c8c}.xc-stops button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.xc-stops button:focus-visible,.xcpt input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.xc-note{margin:10px 0 0!important;min-height:3em;color:#c4c4c4;font-size:15px}.xcpt .cbar{margin-top:6px}
+html:not(.js) .xcpt input,html:not(.js) .xc-stops{display:none}
+@media(prefers-reduced-motion:no-preference) and (min-height:520px){.js .xcpt{height:calc(100vh + 2400px)}.js .xc-stage{position:sticky;top:72px}.js .xc-hint{display:block}}
+@media(prefers-reduced-motion:no-preference) and (min-height:520px) and (max-width:700px){.js .xc-stage{top:max(72px,calc(50vh - 222px))}}
 .plab-h{margin:40px 0 0;font-size:18px}.plab{font-size:14px;color:var(--soft);margin-bottom:8px}
 .wip{margin-top:48px}
 .wip-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:12px}.wip-h h3{border:0;margin:0;padding-bottom:10px}
@@ -193,7 +209,18 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
  <h3>Reading the flowfield with total pressure</h3>
  <p>CpT slices on X-planes show where the flow loses energy: boundary layer separation, tire wake and vortices. That made it possible to steer the wing's wake rather than only measure its load.</p>
- <figure><img decoding="async" src="img/d_cpt-grid.webp" srcset="img/d_cpt-grid-800.webp 800w, img/d_cpt-grid.webp 854w" sizes="(max-width: 900px) 100vw, 1240px" alt="Ten CpT slices stepping downstream from the front wing, showing vortices and wake" width="854" height="338"><div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div><figcaption>CpT on successive X-planes, stepping downstream from the front wing.</figcaption></figure>
+ <div class="philo"><small>Flowfield philosophy</small><p>Turn the front wing's upwash <b>down and outboard</b>.</p><ul><li><b>Undertray:</b> pulls more high-energy air down to feed it.</li><li><b>Rear wing:</b> keeps the front wing's upwash from hurting its low-pressure region.</li></ul><p class="res"><b>Result:</b> ~15% more downforce on the undertray and rear wing.</p></div>
+ <div class="xcpt">
+  <div class="xc-stage">
+   <div class="xc-top"><b class="xc-name">Front tires</b><span class="xc-hint">Scroll to move the slice</span></div>
+   <div class="xc-view"><img decoding="async" src="img/xcpt-poster.webp" srcset="img/xcpt-poster-800.webp 800w, img/xcpt-poster.webp 1360w" sizes="(max-width: 900px) 100vw, 1240px" alt="Total pressure coefficient on a plane across the car at the front tires, showing the tire wakes and front wing vortices" width="1360" height="808" loading="lazy"><canvas width="1360" height="808" aria-hidden="true"></canvas></div>
+   <input type="range" min="0" max="163" value="48" aria-label="Slice position, front to rear of the car">
+   <div class="xc-stops"><button type="button" aria-pressed="false" data-from="0" data-at="20" data-note="Losses stay thin along the wing elements. Small vortices roll up at the vertical elements and endplates.">Front wing</button><button type="button" aria-pressed="true" data-from="38" data-at="48" data-note="The tires shed a large low-energy wake (blue). The wing’s vortices pass over and outboard of it.">Front tires</button><button type="button" aria-pressed="false" data-from="66" data-at="102" data-note="The front tire wake rolls up as it passes along the outer edges of the undertray.">Undertray</button><button type="button" aria-pressed="false" data-from="124" data-at="138" data-note="Most of the rear wing span meets clean, high-energy flow. The rear tire wake sits below it.">Rear wing</button></div>
+   <p class="xc-note">The tires shed a large low-energy wake (blue). The wing’s vortices pass over and outboard of it.</p>
+   <div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div>
+  </div>
+ </div>
+ <figcaption>CpT on X-planes from nose to rear wing, final 2026–27 front wing. Star-CCM+ half-car simulation, mirrored about the centerline.</figcaption>
  <div class="two" style="margin-top:28px">
   <div>
    <h4 style="margin:0 0 10px;font-size:18px">Trends that came out of it</h4>
@@ -332,5 +359,6 @@ let tk='';for(let v=451;v<=460;v++)tk+=`<span style="top:${((hi-v)/(hi-lo)*100).
 <script src="js/vendor/SplitText.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/motion.js" defer></script>
+<script src="js/xcpt.js" defer></script>
 </body>
 </html>

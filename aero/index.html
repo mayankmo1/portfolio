@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mayank Mohapatra aerodynamics portfolio: Formula SAE front wing and rear wing development in Star-CCM+, lap simulation, vehicle attitudes and carbon fiber manufacturing.">
+<title>Mayank Mohapatra aerodynamics portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#8c8c8c;--line:#333;--rule:#5a5a5a;--tint:#141414;--acc:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:#000}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:18px;margin:56px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+p{margin:0 0 12px;max-width:68ch}
+b{font-weight:500;color:#fff}
+a{color:#fff;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:#fff}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:#000;padding-inline:max(4vw,16px)}
+nav{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav a{display:block;border-left:1px solid var(--rule);padding:14px 10px 12px;color:#fff;text-decoration:none;font-size:clamp(13px,1.5vw,18px);font-weight:500;line-height:1.2}
+nav a:hover{color:var(--soft)}
+.hero{padding-top:clamp(28px,4vw,56px)}
+.cover{position:relative;min-height:min(78vh,760px);display:grid;align-items:center;padding:clamp(80px,12vw,160px) max(4vw,16px) clamp(48px,7vw,96px);background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,#000),url("img/team.webp") center 40%/cover no-repeat}
+.cover .lead{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.cover .lead span{color:#d0d0d0}
+.cover .who{color:#c4c4c4;margin-bottom:0}
+.lead{font-size:clamp(44px,8.5vw,112px);font-weight:500;line-height:1;letter-spacing:-.02em;text-align:center;margin:0 auto}
+.who{text-align:center;color:var(--soft);max-width:none;margin:clamp(14px,2vw,24px) auto clamp(48px,8vw,100px);line-height:1.7}
+.lead span{display:block;font-size:clamp(18px,2.2vw,26px);letter-spacing:0;color:var(--soft);margin-top:clamp(12px,1.6vw,22px)}
+.hero figure img{max-height:none}
+.links{display:flex;gap:10px 22px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.figs div{border-top:1px solid var(--rule);padding-top:12px}
+.figs strong{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:500;line-height:1.1;color:var(--soft)}
+.figs strong em{font-style:normal;color:#fff}
+.figs span{color:var(--soft);font-size:15px}
+.sec-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:8px}
+.sec-h>*{border-bottom:1px solid var(--rule);padding-bottom:10px;align-self:end}
+.meta{color:var(--soft);margin:0;max-width:none}
+.alt{background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+figure{margin:0}
+figure img{max-height:460px;object-fit:contain;border-radius:0;background:#111;width:100%}
+figcaption{color:var(--soft);font-size:15px;line-height:1.35;margin-top:10px}
+ul{margin:0 0 12px;padding-left:18px;max-width:68ch}
+li{margin:6px 0}
+li::marker{color:var(--soft)}
+.callout{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:40px 0 0;max-width:34ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);border-bottom:1px solid var(--rule);white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums}
+tr.hi td{color:#fff;background:var(--tint)}
+tr:not(.hi) td{color:#d4d4d4}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.tools li{border:1px solid var(--rule);border-radius:0;padding:4px 12px;font-size:14px;margin:0}
+.tools li::marker{content:none}
+.cbar{max-width:380px;margin:16px auto 4px;text-align:center;font-size:13px;color:#fff}
+.cbar-t{font-weight:500;margin-bottom:6px}
+.cbar i{display:block;height:14px;border-radius:0;background:linear-gradient(90deg,#1b1b8a,#2a3cf2 14%,#38a8f5 30%,#86e6f2 42%,#b4e6a2 52%,#f4ea4c 62%,#f5a332 76%,#dc2f1d 88%,#6e1410)}
+.cbar-l{display:flex;justify-content:space-between;margin-top:4px;color:var(--soft);font-variant-numeric:tabular-nums}
+.plab-h{margin:40px 0 0;font-size:18px}.plab{font-size:14px;color:var(--soft);margin-bottom:8px}
+.wip{margin-top:48px}
+.wip-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:12px}.wip-h h3{border:0;margin:0;padding-bottom:10px}
+.tag{font-size:13px;font-weight:500;padding:3px 10px;border:1px solid #fff;margin-bottom:10px;display:inline-flex;align-items:center;gap:7px}.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.tag::before{animation:none}}
+.wip .seq ol{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible;row-gap:24px}@media(max-width:900px){.wip .seq ol{grid-template-columns:repeat(4,minmax(0,1fr))}.wip li:nth-child(5)::before{display:none}}
+.wip .ph{aspect-ratio:1/1;background:#111;border:1px dashed #333;display:grid;place-items:center;color:#5a5a5a;font-size:13px}
+.wip .soft{color:var(--soft);margin:0 0 20px}
+.seq{margin:0 0 28px}
+.seq-h{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}.seq-h b{font-size:18px}.seq-h span{color:var(--soft);font-size:14px}
+.seq ol{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:22px;overflow-x:auto}
+.seq li{position:relative;margin:0}
+.seq li+li::before{content:"→";position:absolute;left:-18px;top:calc(50% - 22px);color:var(--soft);font-size:15px}
+.seq img{width:100%;aspect-ratio:3/4;object-fit:cover;max-height:none;border-radius:0}
+.seq li span{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:15px;font-weight:500}
+.seq li i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#000;font-size:11px;flex:none}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photos img{aspect-ratio:3/4;object-fit:cover;max-height:none}
+.hm{background:#111;border-radius:0;padding:16px 14px 12px}
+.hm-t{text-align:center;font-weight:500;font-size:15px;margin-bottom:8px}
+.hm-b{display:grid;grid-template-columns:1.4em 2.4em minmax(0,1fr) 16px 2.6em;align-items:stretch}
+.hm-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:14px;color:var(--ink)}
+.hm-r{display:grid;grid-template-rows:repeat(7,1fr);font-size:13px;color:var(--soft);text-align:right;padding-right:6px}
+.hm-r span{display:grid;align-items:center}
+#pts{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid #444}
+#pts b{aspect-ratio:1.15}
+#pts em{position:absolute;left:61%;top:68%;width:35%;height:34%;border:2.5px solid #ff3b30;border-radius:50%;pointer-events:none}
+.hm-bar{position:relative;margin-left:10px;border:1px solid #444;background:linear-gradient(0deg,#352a87,#0363e1 12.5%,#1485d4 25%,#06a7c6 37.5%,#38b99e 50%,#92bf73 62.5%,#d9ba56 75%,#fcce2e 87.5%,#f9fb0e)}
+.hm-tk{position:relative;font-size:12px;color:var(--soft)}
+.hm-tk span{position:absolute;left:6px;transform:translateY(-50%)}
+.hm-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-left:3.8em;margin-right:calc(16px + 2.6em + 10px);font-size:13px;color:var(--soft);text-align:center;line-height:1.3;padding-top:6px}
+.hm-x{text-align:center;font-size:14px;margin-top:4px;margin-right:calc(16px + 2.6em)}
+table.cl{font-size:clamp(20px,2.4vw,26px);max-width:520px}table.cl th{font-size:15px;padding:10px 16px 10px 0}table.cl td{padding:14px 16px 14px 0}table.cl tr.hi td{background:none;color:#fff}table.cl tr:not(.hi) td{color:var(--soft)}
+footer{padding-top:clamp(64px,9vw,120px)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fcols h4{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.fcols ul{list-style:none;padding:0;margin:0}.fcols li{margin:4px 0;color:#d4d4d4}.fcols li::marker{content:none}
+.fcols a{text-decoration:none;color:#d4d4d4}.fcols a:hover{color:#fff}
+.fbot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px}
+.fbot span{border-bottom:1px solid var(--rule);padding-bottom:10px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:10px 8px}.figs,.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h{gap:8px}.sec-h>*{border:0;padding:0}.sec-h>:last-child{border-bottom:1px solid var(--rule);padding-bottom:10px}.three{grid-template-columns:minmax(0,1fr)}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-c,.hm-r{font-size:11px}}
+</style>
+</head>
+<body>
+<header><nav><a href="../">Mayank Mohapatra</a><a href="#front-wing">Front wing</a><a href="#attitudes">Vehicle attitudes</a><a href="#endplates">Rear wing</a><a href="#manufacturing">Manufacturing</a><a href="#contact">Contact</a></nav></header>
+
+<section class="cover" id="top" role="img" aria-label="The Illini Electric Motorsports team with car 92 on the track, darkened behind the title"><div class="in">
+ <h1 class="lead">Mayank Mohapatra<span>Aerodynamics portfolio</span></h1>
+ <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="../">Engineering portfolio ↗</a></p>
+</div></section>
+
+<section class="band hero"><div class="in">
+
+ <figure><img src="img/w_fw27.jpg" alt="Carbon fiber render of the 2026–27 multi-element front wing with vertical vortex-control elements" width="2400" height="1050"><figcaption><b>2026–27 front wing</b> designed in PTC Creo and developed in Star-CCM+.</figcaption></figure>
+ <div class="figs">
+  <div><strong>1.3 → <em>1.92</em></strong><span>Front wing CL, 2025–26 to 2026–27 (CD 0.18 → 0.23)</span></div>
+  <div><strong>4.3 → <em>6.3</em></strong><span>Car package CL, 2025–26 to 2026–27 (CD 1.5 → 1.9)</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="front-wing"><div class="in">
+ <div class="sec-h"><h2>Front wing, 2026–27</h2><p class="meta">Illini Electric Motorsports · Aerodynamics Project Lead · Jul 2026 – present</p></div>
+ <p class="callout">Philosophy: optimize first for high downforce, then trim the airfoils for lower drag. High downforce wins autocross; low drag helps endurance, where a lower cell count and power limiting make drag expensive.</p>
+
+ <h3>What last year's wing taught us</h3>
+ <div class="two">
+  <figure><img src="img/w_fw26.jpg" alt="Render of the 2025–26 front wing" width="2400" height="1100" loading="lazy"><figcaption>2025–26 front wing. Its element connector proved unserviceable because of manufacturing tolerances.</figcaption></figure>
+  <div>
+   <ul>
+    <li><b>The points sim rewarded lower drag,</b> so the wing was not pushed for downforce.</li>
+    <li><b>Parts were designed in isolation,</b> not as one flowfield.</li>
+    <li><b>Iteration was guess-and-check.</b></li>
+    <li><b>Static pressure (Cp) on Y-planes was the main plot.</b> It shows the state of the system, but not how clean the flow is, so downstream flow and boundary layer separation were hard to judge.</li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>Setting the target with the lap simulation</h3>
+ <div class="two">
+  <figure><div class="hm">
+   <div class="hm-t">Total points, PL 5</div>
+   <div class="hm-b"><div class="hm-y">Series cell count</div><div class="hm-r" id="hm-r"></div><div id="pts" role="img" aria-label="Heat map of total competition points by series cell count and untrimmed CL and CD. Points rise with CL up to about 6.0 and with fewer cells; the most points sit at CL 6.0, CD 1.9 with 138 to 139 cells, which is circled."></div><div class="hm-bar"></div><div class="hm-tk" id="hm-tk"></div></div>
+   <div class="hm-c" id="hm-c"></div>
+   <div class="hm-x">Untrimmed CL, CD</div>
+  </div>
+  <figcaption>Total competition points from the lap simulation, redrawn from the original plot. The circled region, CL 6.0 / CD 1.9, scores the most points.</figcaption></figure>
+  <div>
+   <p>CL/CD benchmarks came from prototyping and were tied to trimmed CD inside the lap simulation. Points peaked around an untrimmed CL of 6.0 at CD 1.9; development later reached a 6.3 CL, 1.9 CD package.</p>
+   <div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px">
+    <div><strong><em>~121 s</em></strong><span>Lap time aero saves over the 22-lap endurance race</span></div>
+    <div><strong><em>2–3 s</em></strong><span>Saved per autocross lap</span></div>
+   </div>
+   <p style="color:var(--soft);font-size:15px;margin-top:12px">From physical testing.</p>
+  </div>
+ </div>
+
+ <h3>Geometry built for fast iteration</h3>
+ <div class="two">
+  <figure><img src="img/bbox2.png" alt="Front of the car in Creo with the front wing bounding box between tire and monocoque outlined in green" width="1658" height="1015"><figcaption>Bounding box: the larger section between tire and monocoque, used to maximize wing area. A raised monocoque lets as much air as possible into the system.</figcaption></figure>
+  <figure><img src="img/sketch2.png" alt="Side view of the front wing elements under the nose, ahead of the front tire" width="1686" height="1043"><figcaption>Side view: the raised monocoque leaves more room under the nose for the front wing.</figcaption></figure>
+ </div>
+ <div class="two" style="margin-top:28px;align-items:center">
+  <figure><img src="img/sweep_c.png" alt="Top-down view of the front wing in PTC Creo, divided into parametric sweep zones by a grid of reference planes" width="857" height="430"><figcaption>Parametric sweep zones in PTC Creo, bounded by reference planes.</figcaption></figure>
+  <div><p>The wing is split into sweep zones, each bounded by reference planes, so the geometry changes that CFD showed gained the most performance can be made directly. Boundary Blend surfaces join the zones, so a design change takes under an hour.</p></div>
+ </div>
+
+ <h3>Reading the flowfield with total pressure</h3>
+ <p>CpT slices on X-planes show where the flow loses energy: boundary layer separation, tire wake and vortices. That made it possible to steer the wing's wake rather than only measure its load.</p>
+ <figure><img src="img/d_cpt-grid.png" alt="Ten CpT slices stepping downstream from the front wing, showing vortices and wake" width="854" height="338"><div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div><figcaption>CpT on successive X-planes, stepping downstream from the front wing.</figcaption></figure>
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h4 style="margin:0 0 10px;font-size:18px">Trends that came out of it</h4>
+   <ul>
+    <li>Longer mainplanes produce the downforce; smaller 3rd and 4th elements guide clean airflow downstream.</li>
+    <li>Vertical elements control the vortices, turning airflow downward and outboard.</li>
+    <li>Finalizing the archetype gave a <b>20% downforce gain</b> over last year, and micro-optimization found <b>another 20%</b>.</li>
+   </ul>
+  </div>
+  <figure><img src="img/img67_1417x676.jpg" alt="3D surface map of front wing CL against front and rear ride height" width="1417" height="676" loading="lazy"><figcaption>Ride-height map: front wing CL against front and rear ride height, used to find the minimum wing height that holds performance.</figcaption></figure>
+ </div>
+ <h4 class="plab-h">Y-plane CpT: boundary layer development</h4>
+ <div class="two" style="margin-top:10px">
+  <figure><div class="plab">Early iteration</div><img src="img/cpt-side-a2.png" alt="Y-plane CpT showing boundary layer development and wake from the front wing, early iteration" width="1673" height="637"></figure>
+  <figure><div class="plab">Final iteration</div><img src="img/cpt-side-b2.webp" alt="Y-plane CpT showing boundary layer development and wake from the front wing, final iteration" width="1667" height="650"></figure>
+ </div>
+ <div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div>
+ <figcaption style="margin-top:6px">Total pressure on a Y-plane for an early and the final front wing iteration. Low CpT (blue) marks boundary layer growth and losses over each element, and shows how that wake travels toward the undertray and rear wing.</figcaption>
+
+ <h3>Results</h3>
+ <div class="two">
+  <div class="scroll"><table class="cl">
+   <thead><tr><th>Design</th><th>CL</th><th>CD</th></tr></thead>
+   <tbody>
+    <tr><td>25–26</td><td class="n">4.3</td><td class="n">1.5</td></tr>
+    <tr class="hi"><td>26–27</td><td class="n">6.3</td><td class="n">1.9</td></tr>
+    <tr><td>26–27 Trim</td><td class="n">4.1</td><td class="n">1.1</td></tr>
+   </tbody></table></div>
+  <div>
+   <p>The front wing alone reaches <b>CL 1.92 at CD 0.23</b> in its high-downforce setting. A secondary low-drag configuration (<b>CL 0.86, CD 0.06</b>) trims the elements for the events where drag costs more than grip.</p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:28px">
+  <figure><img src="img/w_fwtrim.jpg" alt="Carbon fiber render of the front wing in its trim, low-drag configuration" width="2400" height="1050" loading="lazy"><figcaption>Trim (low-drag) configuration.</figcaption></figure>
+  <figure><img loading="lazy" src="img/d_cp-trim.png" alt="Side-view pressure coefficient plot of the full car aero package in its trim configuration, with one front wing element circled" width="743" height="367"><figcaption>Cp on the car centerline plane, 2026–27 trim configuration.</figcaption></figure>
+ </div>
+
+ <div class="wip">
+  <div class="wip-h"><h3>Manufacturing, 2026–27 front wing</h3><span class="tag">In progress</span></div>
+  <p class="soft">The 2026–27 wing is being built now. Photos will be added here as each step is finished.</p>
+  <div class="seq"><ol><li><div class="ph">Upcoming</div><span><i>1</i>Mold design</span></li><li><div class="ph">Upcoming</div><span><i>2</i>Print molds</span></li><li><div class="ph">Upcoming</div><span><i>3</i>Bondo, sand &amp; seal</span></li><li><div class="ph">Upcoming</div><span><i>4</i>Layup</span></li><li><div class="ph">Upcoming</div><span><i>5</i>Cure</span></li><li><div class="ph">Upcoming</div><span><i>6</i>Demold &amp; trim</span></li><li><div class="ph">Upcoming</div><span><i>7</i>Assemble</span></li><li><div class="ph">Upcoming</div><span><i>8</i>On the car</span></li></ol></div>
+ </div>
+</div></section>
+
+<section class="band" id="attitudes"><div class="in">
+ <div class="sec-h"><h2>Vehicle attitudes from logged data</h2><p class="meta">MoTeC i2 Pro analysis feeding the cornering CFD cases</p></div>
+ <div class="two">
+  <div>
+   <p>Straight-line CFD misses how the car actually sits in a corner. I gated logged data to cornering only (Accel_Y above 2 m/s², steering above 5°, and negative pitch from braking into the corner), then read the common yaw rates. Two ranges stood out: 19–24 and 35–40 deg/s.</p>
+   <p>Those ranges set the roll, pitch, steering and speed for the cornering simulations.</p>
+  </div>
+  <figure><img src="img/img75_607x516.png" alt="Histogram of yaw rate during gated cornering" width="607" height="516" loading="lazy"><figcaption>Yaw rate while cornering: common values between about 20 and 55 deg/s.</figcaption></figure>
+ </div>
+ <div class="scroll" style="margin-top:24px"><table>
+  <thead><tr><th>Yaw rate</th><th>Yaw angle</th><th>Roll angle</th><th>Pitch</th><th>Steer, left toe</th><th>Steer, right toe</th><th>Corner radius</th><th>Speed</th></tr></thead>
+  <tbody>
+   <tr><td class="n">35–40 deg/s</td><td class="n">~3°</td><td class="n">0.5–0.6°</td><td class="n">-0.01 to -0.02°</td><td class="n">-0.05 rad</td><td class="n">0.04 rad</td><td class="n">~16.8 m</td><td class="n">~11 m/s</td></tr>
+   <tr><td class="n">19–24 deg/s</td><td class="n">~6°</td><td class="n">0.4–0.5°</td><td class="n">-0.14 to -0.016°</td><td class="n">-0.123 rad</td><td class="n">0.1 rad</td><td class="n">~42.6 m</td><td class="n">~16 m/s</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="endplates"><div class="in">
+ <div class="sec-h"><h2>Rear wing endplates, 2025–26</h2><p class="meta">Illini Electric Motorsports · Aerodynamics Project Lead · Aug 2025 – Jul 2026</p></div>
+ <div class="two">
+  <figure><img src="img/w_rw_c.jpg" alt="Render of the 2025–26 rear wing with louvred endplates, struts and Gurney flap" width="2400" height="1100" loading="lazy"><figcaption>2025–26 rear wing with the final endplates.</figcaption></figure>
+  <div>
+   <p>The goal was the largest aerodynamic gain that still kept manufacturing simple and repeatable. Each feature was tested on its own in CFD before going into the final design:</p>
+   <ul>
+    <li><b>Louvres</b> vent high-pressure air to the outside of the wing, weakening the tip vortex.</li>
+    <li><b>Cutout</b> reduces the pressure difference across the endplate that feeds the tip vortex.</li>
+    <li><b>3D bubble</b> contours around the mainplane, accelerating suction-side flow and avoiding separation.</li>
+    <li><b>Angled section</b> pushes outside high-pressure flow away from the wing.</li>
+    <li><b>Gurney flap</b> cleans up the trailing edge so the profile acts larger.</li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>Design cycle</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Configuration</th><th>CL</th><th>CD</th><th>Weight</th></tr></thead>
+  <tbody>
+   <tr><td>2024–25 endplates, adjusted to this year's rules</td><td class="n">1.65</td><td class="n">0.78</td><td class="n">3.08 lb</td></tr>
+   <tr><td>Un-slanted, front notch and back cutout</td><td class="n">1.67</td><td class="n">0.80</td><td class="n">2.136 lb</td></tr>
+   <tr><td>Slanted 60° to horizontal, no bubble</td><td class="n">1.69</td><td class="n">0.80</td><td class="n">2.528 lb</td></tr>
+   <tr class="hi"><td>Final: slanted 60° with 3D bubble</td><td class="n">1.74</td><td class="n">0.80</td><td class="n">2.642 lb</td></tr>
+  </tbody></table></div>
+
+ <h3>Feature validation</h3>
+ <div class="three">
+  <figure><div class="two" style="gap:6px"><img src="img/img117_279x277.jpg" alt="Helicity plot with louvres" width="279" height="277" loading="lazy"><img src="img/img118_270x276.jpg" alt="Helicity plot without louvres" width="270" height="276" loading="lazy"></div><figcaption><b>Louvres, +5% CL.</b> Helicity with (left) and without (right): weaker tip vortex with louvres.</figcaption></figure>
+  <figure><img src="img/d_slant.png" alt="Rear wing CL against endplate slant angle, peaking near 60 degrees" width="752" height="452" loading="lazy"><figcaption><b>Slant angle, +6% CL.</b> CL peaks near 60°.</figcaption></figure>
+  <figure><img src="img/d_gurney.png" alt="Rear wing CL rising with Gurney flap length" width="547" height="318" loading="lazy"><figcaption><b>Gurney flap, +11% CL.</b> The louvres also energize flow toward the Gurney.</figcaption></figure>
+ </div>
+ <div class="two" style="margin-top:28px">
+  <figure><img src="img/d_img124.png" alt="Pressure field of the current rear wing design" width="792" height="446" loading="lazy"><figcaption>Pressure field, final design: larger high- and low-pressure regions.</figcaption></figure>
+  <figure><img src="img/d_img125.png" alt="Pressure field of the previous year's rear wing design" width="797" height="448" loading="lazy"><figcaption>Pressure field, previous year's design.</figcaption></figure>
+ </div>
+
+ <h3 id="manufacturing">Manufacturing</h3>
+ <div class="seq"><div class="seq-h"><b>Louvres</b><span>3D-printed mold, finished, then laid up and infused</span></div><ol><li><img src="img/seq/img_4468.jpg" alt="3D-printed louvre mold" loading="lazy"><span><i>1</i>Print</span></li><li><img src="img/seq/img_4484.jpg" alt="Body filler over the print lines" loading="lazy"><span><i>2</i>Bondo</span></li><li><img src="img/seq/img_4485.jpg" alt="Sanded and sealed mold surface" loading="lazy"><span><i>3</i>Sand &amp; seal</span></li><li><img src="img/seq/img_4495.jpg" alt="Carbon laid into the mold" loading="lazy"><span><i>4</i>Layup</span></li><li><img src="img/seq/img_4513.jpg" alt="Resin infusion setup: resin pot, vacuum pump and two bagged louvre panels" loading="lazy" style="object-position:30% 50%"><span><i>5</i>Resin infusion</span></li><li><img src="img/seq/img_4524.jpg" alt="Louvre panel off the mold" loading="lazy"><span><i>6</i>Demold</span></li><li><img src="img/seq/img_5535.jpg" alt="Trimmed louvre panel" loading="lazy"><span><i>7</i>Trim</span></li></ol></div>
+ <div class="seq"><div class="seq-h"><b>Bubble</b><span>3D-printed tool for the endplate bubble</span></div><ol><li><img src="img/seq/img_5522.jpg" alt="3D-printed bubble mold" loading="lazy"><span><i>1</i>Print</span></li><li><img src="img/seq/img_5542.jpg" alt="Bubble layups under vacuum" loading="lazy"><span><i>2</i>Vacuum bag</span></li><li><img src="img/seq/img_5599.jpg" alt="Bubble fitted on the rear wing" loading="lazy"><span><i>3</i>Fit</span></li></ol></div>
+ <div class="seq"><div class="seq-h"><b>Flat panels</b><span>Endplate skins from flat carbon sheet</span></div><ol><li><img src="img/seq/img_4503.jpg" alt="Flat carbon layup on the plate" loading="lazy"><span><i>1</i>Layup</span></li><li><img src="img/seq/img_4660.jpg" alt="Cured flat carbon sheets" loading="lazy"><span><i>2</i>Cured sheet</span></li><li><img src="img/seq/img_5501.jpg" alt="Endplate profiles cut from the sheet" loading="lazy"><span><i>3</i>Cut</span></li><li><img src="img/seq/img_5536.jpg" alt="Louvres bonded in under weights" loading="lazy"><span><i>4</i>Bond louvres</span></li><li><img src="img/seq/img_5533.jpg" alt="Endplates with louvres bonded in" loading="lazy"><span><i>5</i>Assembled</span></li><li><img src="img/seq/oncar.webp" alt="Finished louvred carbon endplate with the number 92 on the rear wing of the car" loading="lazy" style="object-position:35% 50%"><span><i>6</i>On the car</span></li></ol></div>
+ <ul style="margin-top:20px">
+   <li>Radii relief to meet rules, prevent carbon bridging during layup, and avoid turbulent flow.</li>
+   <li>Endplates split into sections for dimensional accuracy, less cure distortion and more rigidity.</li>
+   <li>Dry-carbon resin transfer molding, and prepreg layups with vacuum bagging and a heated double cure, then waterjet trimming.</li>
+   <li>3D-printed molds for the louvres, bubble and Gurney flap, and a printed angle jig nested in the endplates for alignment.</li>
+  </ul>
+</div></section>
+
+<footer class="band" id="contact"><div class="in">
+ <div class="fcols">
+  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="../">Engineering portfolio ↗</a></li></ul></div>
+  <div><h4>Education</h4><ul><li>B.S. Mechanical Engineering</li><li>University of Illinois Urbana-Champaign</li><li>GPA 3.98 · Dec 2028</li></ul></div>
+  <div><h4>Projects</h4><ul><li><a href="#front-wing">Front wing</a></li><li><a href="#attitudes">Vehicle attitudes</a></li><li><a href="#endplates">Rear wing endplates</a></li><li><a href="#manufacturing">Manufacturing</a></li></ul></div>
+  <div><h4>Tools</h4><ul><li>PTC Creo</li><li>Star-CCM+</li><li>MoTeC i2 Pro</li></ul></div>
+ </div>
+ <div class="fbot"><span>Mayank Mohapatra</span><span>2026</span></div>
+</div></footer>
+<script>
+{const cols=[["3.4","1.0"],["3.9","1.2"],["4.5","1.35"],["5.1","1.5"],["5.6","1.7"],["6.0","1.9"],["6.2","2.0"]];
+const rows=[[144,[450.7,453.5,456.2,457.9,458.8,459.0,458.5]],[143,[450.8,453.7,456.4,458.3,459.0,459.2,458.6]],[142,[451.0,454.0,456.6,458.4,459.1,459.3,458.9]],[141,[451.3,454.1,456.8,458.6,459.3,459.6,459.1]],[140,[451.5,454.4,457.0,458.9,459.6,459.9,459.3]],[139,[451.7,454.6,457.3,459.1,459.8,460.1,459.6]],[138,[451.9,454.8,457.6,459.3,460.1,460.2,459.9]]];
+const ramp=["#352a87","#0363e1","#1485d4","#06a7c6","#38b99e","#92bf73","#d9ba56","#fcce2e","#f9fb0e"],lo=450.5,hi=460.3;
+const hex=h=>h.match(/\w\w/g).map(x=>parseInt(x,16));
+const col=v=>{let f=Math.min(1,Math.max(0,(v-lo)/(hi-lo)))*(ramp.length-1),i=Math.min(ramp.length-2,Math.floor(f)),a=hex(ramp[i]),b=hex(ramp[i+1]),k=f-i;return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*k))})`};
+let h='';rows.forEach(([n,vals])=>vals.forEach((v,i)=>{h+=`<b style="background:${col(v)}" title="${n} cells, CL ${cols[i][0]} / CD ${cols[i][1]}"></b>`}));
+document.getElementById('pts').innerHTML=h+'<em></em>';
+document.getElementById('hm-r').innerHTML=rows.map(r=>`<span>${r[0]}</span>`).join('');
+document.getElementById('hm-c').innerHTML=cols.map(c=>`<span>${c[0]}<br>${c[1]}</span>`).join('');
+let tk='';for(let v=451;v<=460;v++)tk+=`<span style="top:${((hi-v)/(hi-lo)*100).toFixed(2)}%">${v}</span>`;document.getElementById('hm-tk').innerHTML=tk;}
+</script>
+</body>
+</html>

@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mayank Mohapatra aerodynamics portfolio: Formula SAE front wing and rear wing development in Star-CCM+, lap simulation, vehicle attitudes and carbon fiber manufacturing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mayank Mohapatra aerodynamics portfolio">
+<meta property="og:description" content="Mayank Mohapatra aerodynamics portfolio: Formula SAE front wing and rear wing development in Star-CCM+, lap simulation, vehicle attitudes and carbon fiber manufacturing.">
+<meta property="og:url" content="https://mayankmo1.github.io/portfolio/aero/">
+<meta property="og:image" content="https://mayankmo1.github.io/portfolio/og-aero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mayankmo1.github.io/portfolio/aero/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Mayank Mohapatra aerodynamics portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -111,7 +123,7 @@ footer{padding-top:clamp(64px,9vw,120px)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:10px 8px}.figs,.sec-h{grid-template-columns:minmax(0,1fr)}.sec-h{gap:8px}.sec-h>*{border:0;padding:0}.sec-h>:last-child{border-bottom:1px solid var(--rule);padding-bottom:10px}.three{grid-template-columns:minmax(0,1fr)}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-c,.hm-r{font-size:11px}}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},2500)}</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},2500)}</script>
 <link rel="stylesheet" href="css/system.css">
 </head>
 <body>
@@ -119,12 +131,12 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
 <section class="cover" id="top" role="img" aria-label="The Illini Electric Motorsports team with car 92 on the track, darkened behind the title"><div class="in">
  <h1 class="lead">Mayank Mohapatra<span>Aerodynamics portfolio</span></h1>
- <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="../">Engineering portfolio ↗</a></p>
+ <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="resume.pdf">Resume (PDF)</a> · <a href="../">Engineering portfolio ↗</a></p>
 </div></section>
 
 <section class="band hero"><div class="in">
 
- <figure><img src="img/w_fw27.jpg" alt="Carbon fiber render of the 2026–27 multi-element front wing with vertical vortex-control elements" width="2400" height="1050"><figcaption><b>2026–27 front wing</b> designed in PTC Creo and developed in Star-CCM+.</figcaption></figure>
+ <figure><img decoding="async" src="img/k_fw27.webp" srcset="img/k_fw27-800.webp 800w, img/k_fw27.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Carbon fiber render of the 2026–27 multi-element front wing with vertical vortex-control elements" width="2400" height="1050"><figcaption><b>2026–27 front wing</b> designed in PTC Creo and developed in Star-CCM+.</figcaption></figure>
  <div class="figs">
   <div><strong>1.3 → <em>1.92</em></strong><span>Front wing CL, 2025–26 to 2026–27 (CD 0.18 → 0.23)</span></div>
   <div><strong>4.3 → <em>6.3</em></strong><span>Car package CL, 2025–26 to 2026–27 (CD 1.5 → 1.9)</span></div>
@@ -133,11 +145,12 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
 <section class="band alt" id="front-wing"><div class="in">
  <div class="sec-h"><h2>Front wing, 2026–27</h2><p class="meta">Illini Electric Motorsports · Aerodynamics Project Lead · Jul 2026 – present</p></div>
+ <dl class="brief"><div><dt>Problem</dt><dd>The 2025–26 front wing made CL 1.3. The car needed more front downforce to reach a 47% aero balance.</dd></div><div><dt>Constraints</dt><dd>The 47% balance target, the space under the monocoque, and the drag cost in endurance.</dd></div><div><dt>Approach</dt><dd>Lap-sim targets, a parametric Creo model with sweep zones, CpT-guided iteration in Star-CCM+, and a trim configuration for low-drag events.</dd></div><div><dt>Result</dt><dd>CL 1.3 → 1.92 at CD 0.23. Trim configuration CL 0.86 at CD 0.06. About 121 s saved over endurance.</dd></div><div><dt>My role</dt><dd>Aerodynamics Project Lead, front wing. Owned the targets, design and CFD.</dd></div></dl>
  <p class="callout">Philosophy: optimize first for high downforce, then trim the airfoils for lower drag. High downforce wins autocross; low drag helps endurance, where a lower cell count and power limiting make drag expensive.</p>
 
  <h3>What last year's wing taught us</h3>
  <div class="two">
-  <figure><img src="img/w_fw26.jpg" alt="Render of the 2025–26 front wing" width="2400" height="1100" loading="lazy"><figcaption>2025–26 front wing. Its element connector proved unserviceable because of manufacturing tolerances.</figcaption></figure>
+  <figure><img decoding="async" src="img/k_fw26.webp" srcset="img/k_fw26-800.webp 800w, img/k_fw26.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Render of the 2025–26 front wing" width="2400" height="1050" loading="lazy"><figcaption>2025–26 front wing. Its element connector proved unserviceable because of manufacturing tolerances.</figcaption></figure>
   <div>
    <ul>
     <li><b>The points sim rewarded lower drag,</b> so the wing was not pushed for downforce.</li>
@@ -169,17 +182,17 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
  <h3>Geometry built for fast iteration</h3>
  <div class="two">
-  <figure><img src="img/bbox2.png" alt="Front of the car in Creo with the front wing bounding box between tire and monocoque outlined in green" width="1658" height="1015"><figcaption>Bounding box: the larger section between tire and monocoque, used to maximize wing area. A raised monocoque lets as much air as possible into the system.</figcaption></figure>
-  <figure><img src="img/sketch2.png" alt="Side view of the front wing elements under the nose, ahead of the front tire" width="1686" height="1043"><figcaption>Side view: the raised monocoque leaves more room under the nose for the front wing.</figcaption></figure>
+  <figure><img decoding="async" src="img/bbox2.webp" srcset="img/bbox2-800.webp 800w, img/bbox2.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Front of the car in Creo with the front wing bounding box between tire and monocoque outlined in green" width="1658" height="1015"><figcaption>Bounding box: the larger section between tire and monocoque, used to maximize wing area. A raised monocoque lets as much air as possible into the system.</figcaption></figure>
+  <figure><img decoding="async" src="img/sketch2.webp" srcset="img/sketch2-800.webp 800w, img/sketch2.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Side view of the front wing elements under the nose, ahead of the front tire" width="1686" height="1043"><figcaption>Side view: the raised monocoque leaves more room under the nose for the front wing.</figcaption></figure>
  </div>
  <div class="two" style="margin-top:28px;align-items:center">
-  <figure><img src="img/sweep_c.png" alt="Top-down view of the front wing in PTC Creo, divided into parametric sweep zones by a grid of reference planes" width="857" height="430"><figcaption>Parametric sweep zones in PTC Creo, bounded by reference planes.</figcaption></figure>
+  <figure><img decoding="async" src="img/sweep_c.webp" srcset="img/sweep_c-800.webp 800w, img/sweep_c.webp 857w" sizes="(max-width: 900px) 100vw, 1240px" alt="Top-down view of the front wing in PTC Creo, divided into parametric sweep zones by a grid of reference planes" width="857" height="430"><figcaption>Parametric sweep zones in PTC Creo, bounded by reference planes.</figcaption></figure>
   <div><p>The wing is split into sweep zones, each bounded by reference planes, so the geometry changes that CFD showed gained the most performance can be made directly. Boundary Blend surfaces join the zones, so a design change takes under an hour.</p></div>
  </div>
 
  <h3>Reading the flowfield with total pressure</h3>
  <p>CpT slices on X-planes show where the flow loses energy: boundary layer separation, tire wake and vortices. That made it possible to steer the wing's wake rather than only measure its load.</p>
- <figure><img src="img/d_cpt-grid.png" alt="Ten CpT slices stepping downstream from the front wing, showing vortices and wake" width="854" height="338"><div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div><figcaption>CpT on successive X-planes, stepping downstream from the front wing.</figcaption></figure>
+ <figure><img decoding="async" src="img/d_cpt-grid.webp" srcset="img/d_cpt-grid-800.webp 800w, img/d_cpt-grid.webp 854w" sizes="(max-width: 900px) 100vw, 1240px" alt="Ten CpT slices stepping downstream from the front wing, showing vortices and wake" width="854" height="338"><div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div><figcaption>CpT on successive X-planes, stepping downstream from the front wing.</figcaption></figure>
  <div class="two" style="margin-top:28px">
   <div>
    <h4 style="margin:0 0 10px;font-size:18px">Trends that came out of it</h4>
@@ -189,12 +202,12 @@ footer{padding-top:clamp(64px,9vw,120px)}
     <li>Finalizing the archetype gave a <b>20% downforce gain</b> over last year, and micro-optimization found <b>another 20%</b>.</li>
    </ul>
   </div>
-  <figure><img src="img/img67_1417x676.jpg" alt="3D surface map of front wing CL against front and rear ride height" width="1417" height="676" loading="lazy"><figcaption>Ride-height map: front wing CL against front and rear ride height, used to find the minimum wing height that holds performance.</figcaption></figure>
+  <figure><img decoding="async" src="img/img67_1417x676.webp" srcset="img/img67_1417x676-800.webp 800w, img/img67_1417x676.webp 1417w" sizes="(max-width: 900px) 100vw, 1240px" alt="3D surface map of front wing CL against front and rear ride height" width="1417" height="676" loading="lazy"><figcaption>Ride-height map: front wing CL against front and rear ride height, used to find the minimum wing height that holds performance.</figcaption></figure>
  </div>
  <h4 class="plab-h">Y-plane CpT: boundary layer development</h4>
  <div class="two" style="margin-top:10px">
-  <figure><div class="plab">Early iteration</div><img src="img/cpt-side-a2.png" alt="Y-plane CpT showing boundary layer development and wake from the front wing, early iteration" width="1673" height="637"></figure>
-  <figure><div class="plab">Final iteration</div><img src="img/cpt-side-b2.webp" alt="Y-plane CpT showing boundary layer development and wake from the front wing, final iteration" width="1667" height="650"></figure>
+  <figure><div class="plab">Early iteration</div><img decoding="async" src="img/cpt-side-a2.webp" srcset="img/cpt-side-a2-800.webp 800w, img/cpt-side-a2.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Y-plane CpT showing boundary layer development and wake from the front wing, early iteration" width="1673" height="637"></figure>
+  <figure><div class="plab">Final iteration</div><img decoding="async" src="img/cpt-side-b2.webp" srcset="img/cpt-side-b2-800.webp 800w, img/cpt-side-b2.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Y-plane CpT showing boundary layer development and wake from the front wing, final iteration" width="1667" height="650"></figure>
  </div>
  <div class="cbar"><div class="cbar-t">Total Pressure Coefficient</div><i></i><div class="cbar-l"><span>&lt; −0.5</span><span>0.25</span><span>&gt; 1</span></div></div>
  <figcaption style="margin-top:6px">Total pressure on a Y-plane for an early and the final front wing iteration. Low CpT (blue) marks boundary layer growth and losses over each element, and shows how that wake travels toward the undertray and rear wing.</figcaption>
@@ -213,8 +226,8 @@ footer{padding-top:clamp(64px,9vw,120px)}
   </div>
  </div>
  <div class="two" style="margin-top:28px">
-  <figure><img src="img/w_fwtrim.jpg" alt="Carbon fiber render of the front wing in its trim, low-drag configuration" width="2400" height="1050" loading="lazy"><figcaption>Trim (low-drag) configuration.</figcaption></figure>
-  <figure><img loading="lazy" src="img/d_cp-trim.png" alt="Side-view pressure coefficient plot of the full car aero package in its trim configuration, with one front wing element circled" width="743" height="367"><figcaption>Cp on the car centerline plane, 2026–27 trim configuration.</figcaption></figure>
+  <figure><img decoding="async" src="img/k_fwtrim.webp" srcset="img/k_fwtrim-800.webp 800w, img/k_fwtrim.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Carbon fiber render of the front wing in its trim, low-drag configuration" width="2400" height="1050" loading="lazy"><figcaption>Trim (low-drag) configuration.</figcaption></figure>
+  <figure><img decoding="async" loading="lazy" src="img/d_cp-trim.webp" srcset="img/d_cp-trim.webp 743w" sizes="(max-width: 900px) 100vw, 1240px" alt="Side-view pressure coefficient plot of the full car aero package in its trim configuration, with one front wing element circled" width="743" height="367"><figcaption>Cp on the car centerline plane, 2026–27 trim configuration.</figcaption></figure>
  </div>
 
  <div class="wip">
@@ -231,7 +244,7 @@ footer{padding-top:clamp(64px,9vw,120px)}
    <p>Straight-line CFD misses how the car actually sits in a corner. I gated logged data to cornering only (Accel_Y above 2 m/s², steering above 5°, and negative pitch from braking into the corner), then read the common yaw rates. Two ranges stood out: 19–24 and 35–40 deg/s.</p>
    <p>Those ranges set the roll, pitch, steering and speed for the cornering simulations.</p>
   </div>
-  <figure><img src="img/img75_607x516.png" alt="Histogram of yaw rate during gated cornering" width="607" height="516" loading="lazy"><figcaption>Yaw rate while cornering: common values between about 20 and 55 deg/s.</figcaption></figure>
+  <figure><img decoding="async" src="img/img75_607x516.webp" srcset="img/img75_607x516.webp 607w" sizes="(max-width: 900px) 100vw, 1240px" alt="Histogram of yaw rate during gated cornering" width="607" height="516" loading="lazy"><figcaption>Yaw rate while cornering: common values between about 20 and 55 deg/s.</figcaption></figure>
  </div>
  <div class="scroll" style="margin-top:24px"><table>
   <thead><tr><th>Yaw rate</th><th>Yaw angle</th><th>Roll angle</th><th>Pitch</th><th>Steer, left toe</th><th>Steer, right toe</th><th>Corner radius</th><th>Speed</th></tr></thead>
@@ -243,8 +256,9 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
 <section class="band alt" id="endplates"><div class="in">
  <div class="sec-h"><h2>Rear wing endplates, 2025–26</h2><p class="meta">Illini Electric Motorsports · Aerodynamics Project Lead · Aug 2025 – Jul 2026</p></div>
+ <dl class="brief"><div><dt>Problem</dt><dd>Raise rear wing downforce through the endplates at a small drag cost.</dd></div><div><dt>Constraints</dt><dd>Each feature had to prove itself on its own in CFD and be buildable in carbon fiber with the team's own tooling.</dd></div><div><dt>Approach</dt><dd>Louvres, a cutout, a 3D bubble, a 60° slant and a Gurney flap, tested one at a time in Star-CCM+, then 3D-printed molds and resin infusion.</dd></div><div><dt>Result</dt><dd>CL 1.65 → 1.74 at CD 0.78 → 0.80, built and run on the car.</dd></div><div><dt>My role</dt><dd>Aerodynamics Project Lead, rear wing endplates. Led CFD, design and manufacturing.</dd></div></dl>
  <div class="two">
-  <figure><img src="img/w_rw_c.jpg" alt="Render of the 2025–26 rear wing with louvred endplates, struts and Gurney flap" width="2400" height="1100" loading="lazy"><figcaption>2025–26 rear wing with the final endplates.</figcaption></figure>
+  <figure><img decoding="async" src="img/k_rw_c.webp" srcset="img/k_rw_c-800.webp 800w, img/k_rw_c.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Render of the 2025–26 rear wing with louvred endplates, struts and Gurney flap" width="2400" height="1050" loading="lazy"><figcaption>2025–26 rear wing with the final endplates.</figcaption></figure>
   <div>
    <p>The goal was the largest aerodynamic gain that still kept manufacturing simple and repeatable. Each feature was tested on its own in CFD before going into the final design:</p>
    <ul>
@@ -269,19 +283,19 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
  <h3>Feature validation</h3>
  <div class="three">
-  <figure><div class="two" style="gap:6px"><img src="img/img117_279x277.jpg" alt="Helicity plot with louvres" width="279" height="277" loading="lazy"><img src="img/img118_270x276.jpg" alt="Helicity plot without louvres" width="270" height="276" loading="lazy"></div><figcaption><b>Louvres, +5% CL.</b> Helicity with (left) and without (right): weaker tip vortex with louvres.</figcaption></figure>
-  <figure><img src="img/d_slant.png" alt="Rear wing CL against endplate slant angle, peaking near 60 degrees" width="752" height="452" loading="lazy"><figcaption><b>Slant angle, +6% CL.</b> CL peaks near 60°.</figcaption></figure>
-  <figure><img src="img/d_gurney.png" alt="Rear wing CL rising with Gurney flap length" width="547" height="318" loading="lazy"><figcaption><b>Gurney flap, +11% CL.</b> The louvres also energize flow toward the Gurney.</figcaption></figure>
+  <figure><div class="two" style="gap:6px"><img decoding="async" src="img/img117_279x277.webp" srcset="img/img117_279x277.webp 279w" sizes="(max-width: 900px) 100vw, 1240px" alt="Helicity plot with louvres" width="279" height="277" loading="lazy"><img decoding="async" src="img/img118_270x276.webp" srcset="img/img118_270x276.webp 270w" sizes="(max-width: 900px) 100vw, 1240px" alt="Helicity plot without louvres" width="270" height="276" loading="lazy"></div><figcaption><b>Louvres, +5% CL.</b> Helicity with (left) and without (right): weaker tip vortex with louvres.</figcaption></figure>
+  <figure><img decoding="async" src="img/d_slant.webp" srcset="img/d_slant.webp 752w" sizes="(max-width: 900px) 100vw, 1240px" alt="Rear wing CL against endplate slant angle, peaking near 60 degrees" width="752" height="452" loading="lazy"><figcaption><b>Slant angle, +6% CL.</b> CL peaks near 60°.</figcaption></figure>
+  <figure><img decoding="async" src="img/d_gurney.webp" srcset="img/d_gurney.webp 547w" sizes="(max-width: 900px) 100vw, 1240px" alt="Rear wing CL rising with Gurney flap length" width="547" height="318" loading="lazy"><figcaption><b>Gurney flap, +11% CL.</b> The louvres also energize flow toward the Gurney.</figcaption></figure>
  </div>
  <div class="two" style="margin-top:28px">
-  <figure><img src="img/d_img124.png" alt="Pressure field of the current rear wing design" width="792" height="446" loading="lazy"><figcaption>Pressure field, final design: larger high- and low-pressure regions.</figcaption></figure>
-  <figure><img src="img/d_img125.png" alt="Pressure field of the previous year's rear wing design" width="797" height="448" loading="lazy"><figcaption>Pressure field, previous year's design.</figcaption></figure>
+  <figure><img decoding="async" src="img/d_img124.webp" srcset="img/d_img124.webp 792w" sizes="(max-width: 900px) 100vw, 1240px" alt="Pressure field of the current rear wing design" width="792" height="446" loading="lazy"><figcaption>Pressure field, final design: larger high- and low-pressure regions.</figcaption></figure>
+  <figure><img decoding="async" src="img/d_img125.webp" srcset="img/d_img125.webp 797w" sizes="(max-width: 900px) 100vw, 1240px" alt="Pressure field of the previous year's rear wing design" width="797" height="448" loading="lazy"><figcaption>Pressure field, previous year's design.</figcaption></figure>
  </div>
 
  <h3 id="manufacturing">Manufacturing</h3>
- <div class="seq"><div class="seq-h"><b>Louvres</b><span>3D-printed mold, finished, then laid up and infused</span></div><ol><li><img src="img/seq/img_4468.jpg" alt="3D-printed louvre mold" loading="lazy"><span><i>1</i>Print</span></li><li><img src="img/seq/img_4484.jpg" alt="Body filler over the print lines" loading="lazy"><span><i>2</i>Bondo</span></li><li><img src="img/seq/img_4485.jpg" alt="Sanded and sealed mold surface" loading="lazy"><span><i>3</i>Sand &amp; seal</span></li><li><img src="img/seq/img_4495.jpg" alt="Carbon laid into the mold" loading="lazy"><span><i>4</i>Layup</span></li><li><img src="img/seq/img_4513.jpg" alt="Resin infusion setup: resin pot, vacuum pump and two bagged louvre panels" loading="lazy" style="object-position:30% 50%"><span><i>5</i>Resin infusion</span></li><li><img src="img/seq/img_4524.jpg" alt="Louvre panel off the mold" loading="lazy"><span><i>6</i>Demold</span></li><li><img src="img/seq/img_5535.jpg" alt="Trimmed louvre panel" loading="lazy"><span><i>7</i>Trim</span></li></ol></div>
- <div class="seq"><div class="seq-h"><b>Bubble</b><span>3D-printed tool for the endplate bubble</span></div><ol><li><img src="img/seq/img_5522.jpg" alt="3D-printed bubble mold" loading="lazy"><span><i>1</i>Print</span></li><li><img src="img/seq/img_5542.jpg" alt="Bubble layups under vacuum" loading="lazy"><span><i>2</i>Vacuum bag</span></li><li><img src="img/seq/img_5599.jpg" alt="Bubble fitted on the rear wing" loading="lazy"><span><i>3</i>Fit</span></li></ol></div>
- <div class="seq"><div class="seq-h"><b>Flat panels</b><span>Endplate skins from flat carbon sheet</span></div><ol><li><img src="img/seq/img_4503.jpg" alt="Flat carbon layup on the plate" loading="lazy"><span><i>1</i>Layup</span></li><li><img src="img/seq/img_4660.jpg" alt="Cured flat carbon sheets" loading="lazy"><span><i>2</i>Cured sheet</span></li><li><img src="img/seq/img_5501.jpg" alt="Endplate profiles cut from the sheet" loading="lazy"><span><i>3</i>Cut</span></li><li><img src="img/seq/img_5536.jpg" alt="Louvres bonded in under weights" loading="lazy"><span><i>4</i>Bond louvres</span></li><li><img src="img/seq/img_5533.jpg" alt="Endplates with louvres bonded in" loading="lazy"><span><i>5</i>Assembled</span></li><li><img src="img/seq/oncar.webp" alt="Finished louvred carbon endplate with the number 92 on the rear wing of the car" loading="lazy" style="object-position:35% 50%"><span><i>6</i>On the car</span></li></ol></div>
+ <div class="seq"><div class="seq-h"><b>Louvres</b><span>3D-printed mold, finished, then laid up and infused</span></div><ol><li><img decoding="async" src="img/seq/img_4468.webp" srcset="img/seq/img_4468.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="3D-printed louvre mold" loading="lazy"><span><i>1</i>Print</span></li><li><img decoding="async" src="img/seq/img_4484.webp" srcset="img/seq/img_4484.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Body filler over the print lines" loading="lazy"><span><i>2</i>Bondo</span></li><li><img decoding="async" src="img/seq/img_4485.webp" srcset="img/seq/img_4485.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Sanded and sealed mold surface" loading="lazy"><span><i>3</i>Sand &amp; seal</span></li><li><img decoding="async" src="img/seq/img_4495.webp" srcset="img/seq/img_4495.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Carbon laid into the mold" loading="lazy"><span><i>4</i>Layup</span></li><li><img decoding="async" src="img/seq/img_4513.webp" srcset="img/seq/img_4513-800.webp 800w, img/seq/img_4513.webp 1000w" sizes="(max-width: 700px) 60vw, 320px" alt="Resin infusion setup: resin pot, vacuum pump and two bagged louvre panels" loading="lazy" style="object-position:30% 50%"><span><i>5</i>Resin infusion</span></li><li><img decoding="async" src="img/seq/img_4524.webp" srcset="img/seq/img_4524.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Louvre panel off the mold" loading="lazy"><span><i>6</i>Demold</span></li><li><img decoding="async" src="img/seq/img_5535.webp" srcset="img/seq/img_5535.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Trimmed louvre panel" loading="lazy"><span><i>7</i>Trim</span></li></ol></div>
+ <div class="seq"><div class="seq-h"><b>Bubble</b><span>3D-printed tool for the endplate bubble</span></div><ol><li><img decoding="async" src="img/seq/img_5522.webp" srcset="img/seq/img_5522.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="3D-printed bubble mold" loading="lazy"><span><i>1</i>Print</span></li><li><img decoding="async" src="img/seq/img_5542.webp" srcset="img/seq/img_5542.webp 766w" sizes="(max-width: 700px) 60vw, 320px" alt="Bubble layups under vacuum" loading="lazy"><span><i>2</i>Vacuum bag</span></li><li><img decoding="async" src="img/seq/img_5599.webp" srcset="img/seq/img_5599.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Bubble fitted on the rear wing" loading="lazy"><span><i>3</i>Fit</span></li></ol></div>
+ <div class="seq"><div class="seq-h"><b>Flat panels</b><span>Endplate skins from flat carbon sheet</span></div><ol><li><img decoding="async" src="img/seq/img_4503.webp" srcset="img/seq/img_4503.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Flat carbon layup on the plate" loading="lazy"><span><i>1</i>Layup</span></li><li><img decoding="async" src="img/seq/img_4660.webp" srcset="img/seq/img_4660.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Cured flat carbon sheets" loading="lazy"><span><i>2</i>Cured sheet</span></li><li><img decoding="async" src="img/seq/img_5501.webp" srcset="img/seq/img_5501-800.webp 800w, img/seq/img_5501.webp 816w" sizes="(max-width: 700px) 60vw, 320px" alt="Endplate profiles cut from the sheet" loading="lazy"><span><i>3</i>Cut</span></li><li><img decoding="async" src="img/seq/img_5536.webp" srcset="img/seq/img_5536-800.webp 800w, img/seq/img_5536.webp 1000w" sizes="(max-width: 700px) 60vw, 320px" alt="Louvres bonded in under weights" loading="lazy"><span><i>4</i>Bond louvres</span></li><li><img decoding="async" src="img/seq/img_5533.webp" srcset="img/seq/img_5533.webp 750w" sizes="(max-width: 700px) 60vw, 320px" alt="Endplates with louvres bonded in" loading="lazy"><span><i>5</i>Assembled</span></li><li><img decoding="async" src="img/seq/oncar.webp" srcset="img/seq/oncar-800.webp 800w, img/seq/oncar.webp 1148w" sizes="(max-width: 700px) 60vw, 320px" alt="Finished louvred carbon endplate with the number 92 on the rear wing of the car" loading="lazy" style="object-position:35% 50%"><span><i>6</i>On the car</span></li></ol></div>
  <ul style="margin-top:20px">
    <li>Radii relief to meet rules, prevent carbon bridging during layup, and avoid turbulent flow.</li>
    <li>Endplates split into sections for dimensional accuracy, less cure distortion and more rigidity.</li>
@@ -292,7 +306,7 @@ footer{padding-top:clamp(64px,9vw,120px)}
 
 <footer class="band" id="contact"><div class="in">
  <div class="fcols">
-  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="../">Engineering portfolio ↗</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="resume.pdf">Resume (PDF)</a></li><li><a href="../">Engineering portfolio ↗</a></li></ul></div>
   <div><h4>Education</h4><ul><li>B.S. Mechanical Engineering</li><li>University of Illinois Urbana-Champaign</li><li>GPA 3.98 · Dec 2028</li></ul></div>
   <div><h4>Projects</h4><ul><li><a href="#front-wing">Front wing</a></li><li><a href="#attitudes">Vehicle attitudes</a></li><li><a href="#endplates">Rear wing endplates</a></li><li><a href="#manufacturing">Manufacturing</a></li></ul></div>
   <div><h4>Tools</h4><ul><li>PTC Creo</li><li>Star-CCM+</li><li>MoTeC i2 Pro</li></ul></div>

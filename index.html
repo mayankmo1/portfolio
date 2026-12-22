@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mayank Mohapatra, mechanical engineering student at the University of Illinois Urbana-Champaign: aerodynamics, manufacturing and CAD automation work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mayank Mohapatra engineering portfolio">
+<meta property="og:description" content="Mayank Mohapatra, mechanical engineering student at the University of Illinois Urbana-Champaign: aerodynamics, manufacturing and CAD automation work.">
+<meta property="og:url" content="https://mayankmo1.github.io/portfolio/">
+<meta property="og:image" content="https://mayankmo1.github.io/portfolio/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mayankmo1.github.io/portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Mayank Mohapatra engineering portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -135,118 +147,28 @@ nav a.nav-aero{background:#fff;color:#000}nav a.nav-aero:hover{color:#000;backgr
 @media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
 .seq.land ol{grid-auto-columns:minmax(220px,1fr)}.two .seq ol{grid-auto-columns:minmax(0,1fr);gap:18px}.seq.land img{aspect-ratio:4/3}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},2500)}</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('m');setTimeout(function(){if(!window.__motionOK)document.documentElement.classList.remove('m')},2500)}</script>
 <link rel="stylesheet" href="css/system.css">
 </head>
 <body>
-<header><nav><a href="#top">Mayank Mohapatra</a><a href="#blue-origin">Blue Origin</a><a href="#aero">Aerodynamics</a><a href="#boeing">Boeing</a><a class="nav-aero" href="aero/">Aero portfolio ↗</a><a href="#contact">Contact</a></nav></header>
-
+<header><nav><a href="#top">Mayank Mohapatra</a><a href="#work">Work</a><a href="blue-origin.html">Blue Origin</a><a class="nav-aero" href="aero/">Aerodynamics ↗</a><a href="boeing.html">Boeing</a><a href="#contact">Contact</a></nav></header>
 <section class="band hero" id="top"><div class="in">
  <h1 class="lead">Mayank Mohapatra<span>Engineering portfolio</span></h1>
- <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="aero/">Aerodynamics portfolio ↗</a></p>
+ <p class="who">Mechanical Engineering, University of Illinois Urbana-Champaign · Dec 2028<br><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a> · <a href="resume.pdf">Resume (PDF)</a> · <a href="aero/">Aerodynamics portfolio ↗</a></p>
  <h3 class="hl-h">Highlights</h3>
  <div class="figs hl" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">
-  <div><small>Blue Origin · drill jig CAD automation</small><strong><em>50%</em></strong><span>Less time to model each drill jig, using the automation platform I built. It now runs on the MK1 and MK2 lunar lander production lines.</span></div>
-  <div><small>Formula SAE · front wing downforce</small><strong>1.3 → <em>1.92</em></strong><span>Lift coefficient (CL) of the front wing I led, last year's car to this year's. Drag coefficient rose from 0.18 to 0.23 by design.</span></div>
-  <div><small>Formula SAE · what aero is worth on track</small><strong><em>~121 s</em></strong><span>Time the aero package saves over the 22-lap endurance race, measured in physical testing.</span></div>
+  <div><small>Formula SAE · front wing downforce</small><strong>1.3 → <em>1.92</em></strong><span>Lift coefficient (CL) of the front wing I led, last year's car to this year's. Drag coefficient rose from 0.18 to 0.23 by design.</span><span class="ev">Validated in CFD · Star-CCM+</span></div>
+  <div><small>Formula SAE · what aero is worth on track</small><strong><em>~121 s</em></strong><span>Time the aero package saves over the 22-lap endurance race.</span><span class="ev">Measured in physical testing</span></div>
+  <div><small>Blue Origin · drill jig CAD automation</small><strong><em>50%</em></strong><span>Less time to model each drill jig, using the automation platform I built.</span><span class="ev">In production · MK1 and MK2 lines</span></div>
  </div>
-</div></section>
-
-<section class="band" id="blue-origin"><div class="in">
- <div class="sec-h"><h2>Blue Origin</h2><p class="meta">Lunar Structures · Manufacturing Engineering Intern · Merritt Island, FL · May 2026 – present</p></div>
- <p class="callout">A drill jig CAD automation platform that turns a guided workflow into production-ready models, so engineers with no CAD experience can produce tooling for NASA's Artemis program.</p>
-
- <h3>Results</h3>
- <div class="k4">
-  <div><strong>50%</strong><span>Less modeling time per jig, across Blue Origin Lunar departments</span></div>
-  <div><strong>30%</strong><span>Faster processing of non-uniform, multiplanar hole layouts, at 100% accuracy</span></div>
-  <div><strong>0.005</strong><span>Model units: dimensional accuracy the evaluator validates against measured geometry</span></div>
-  <div><strong>10×</strong><span>Faster Creo Visual Basic API queries for AI agents, through an MCP server</span></div>
  </div>
 
- <h3>How the platform fits together</h3>
- <ol class="flow">
-  <li><b>Guided workflow</b><span>An engineer steps through the jig inputs; no CAD experience needed.</span></li>
-  <li><b>Hole-layout parsing</b><span>3D model-space algorithms with Jacobian eigenvalue transformations and multigrid parsing read the hole pattern.</span></li>
-  <li><b>Model generation</b><span>Production-ready drill jig models are generated in PTC Creo.</span></li>
-  <li><b>Validation</b><span>A Python LLM-based evaluator checks dimensions independently against measured geometry.</span></li>
-  <li><b>Production</b><span>In use on the MK1 and MK2 production lines.</span></li>
- </ol>
-
- <h3>What I did</h3>
- <ul class="ul2">
-  <li><b>Built the automation platform</b> that generates production-ready drill jig models from a guided workflow, raising modeling capability and speed across the Lunar departments.</li>
-  <li><b>Used AI agents to help build automation developer kits,</b> giving engineers a standardized, efficient, low-risk way to produce Artemis tooling on their own.</li>
-  <li><b>Developed the hole-layout algorithms</b> (Jacobian eigenvalue transformations, multigrid parsing) for non-uniform, multiplanar layouts.</li>
-  <li><b>Programmed the validation tools:</b> the LLM-based dimensional evaluator, and an MCP server that lets AI agents query Creo's Visual Basic API.</li>
-  <li><b>Standardized COTS drill jig components</b> across Lunar production floors through DFMA analysis of material repeatability and life cycle, so parts interface with 3D-printed jigs and meet flight-hardware drilling tolerances.</li>
- </ul>
-</div></section>
-
-<section class="band" id="aero"><div class="in">
- <div class="sec-h"><h2>Aerodynamics, Formula SAE Electric</h2><p class="meta">Illini Electric Motorsports · Aerodynamics Project Lead · Aug 2025 – present</p></div>
- <a class="promo" href="aero/"><span><small>Separate portfolio</small><b>Full aerodynamics portfolio</b><em>Lap simulation targets, CpT flowfield studies, vehicle attitudes from logged data, rear wing feature validation and the complete manufacturing sequences.</em></span><i>Open ↗</i></a>
-
- <h3>Front wing, 2026–27</h3>
- <figure style="margin-bottom:28px"><img src="img/w_fw27.jpg" alt="Carbon fiber render of the 2026–27 Formula SAE front wing" width="2400" height="1050" loading="lazy"><figcaption><b>2026–27 front wing,</b> designed in PTC Creo and developed in Star-CCM+.</figcaption></figure>
- <div class="two">
-  <div>
-   <p>Raised front wing CL from 1.3 to <b>1.92 at CD 0.23</b> against a 47% aero balance target. The extra drag was accepted because element trim studies showed a net gain in the endurance and acceleration events.</p>
-   <ul>
-    <li>Prototyped concepts in preseason to set the car's flowfield philosophy, and with it the CL/CD targets, aero balance and ride-height sizing.</li>
-    <li>Read X-plane and Y-plane total pressure (CpT) in Star-CCM+ to steer boundary layer growth, tire wake and vortices; the changes added about 15% downforce on the undertray and rear wing.</li>
-    <li>Built a parametric Creo model with bounded sweep zones and Boundary Blend surfaces, cutting a design change to under an hour.</li>
-    <li>Wrote Star-CCM+ macros for meshing, job queuing on the university supercomputer and post-processing, with k-ω SST mesh refinement.</li>
-   </ul>
-  </div>
-  <figure><img src="img/cpt-side-b2.webp" alt="Y-plane total pressure plot of the final front wing iteration, showing boundary layer development" width="1667" height="650" loading="lazy"><figcaption><b>Boundary layer development:</b> Y-plane CpT, final iteration.</figcaption></figure>
- </div>
- <div class="two" style="margin-top:28px">
-  <figure><img src="img/d_cpt-grid.png" alt="Ten total pressure slices stepping downstream from the front wing" width="854" height="338" loading="lazy"><figcaption><b>X-plane CpT</b> stepping downstream from the front wing.</figcaption></figure>
-  <figure><img src="img/w_fwtrim.jpg" alt="Carbon fiber render of the front wing in its trim, low-drag configuration" width="2400" height="1050" loading="lazy"><figcaption><b>Trim configuration,</b> CL 0.86 at CD 0.06 for the events where drag costs more than grip.</figcaption></figure>
- </div>
-
- <div class="wip">
-  <div class="wip-h"><h3>Manufacturing, 2026–27 front wing</h3><span class="tag">In progress</span></div>
-  <p class="soft">The 2026–27 wing is being built now. Photos will be added here as each step is finished.</p>
-  <div class="seq"><ol><li><div class="ph">Upcoming</div><span><i>1</i>Mold design</span></li><li><div class="ph">Upcoming</div><span><i>2</i>Print molds</span></li><li><div class="ph">Upcoming</div><span><i>3</i>Bondo, sand &amp; seal</span></li><li><div class="ph">Upcoming</div><span><i>4</i>Layup</span></li><li><div class="ph">Upcoming</div><span><i>5</i>Cure</span></li><li><div class="ph">Upcoming</div><span><i>6</i>Demold &amp; trim</span></li><li><div class="ph">Upcoming</div><span><i>7</i>Assemble</span></li><li><div class="ph">Upcoming</div><span><i>8</i>On the car</span></li></ol></div>
- </div>
-
- <h3>Rear wing endplates, 2025–26</h3>
- <div class="two">
-  <figure><img src="img/w_rw_c.jpg" alt="Carbon fiber render of the 2025–26 rear wing with louvred endplates and Gurney flap" width="2400" height="1050" loading="lazy"><figcaption><b>2025–26 rear wing</b> with the final endplates.</figcaption></figure>
-  <div>
-   <p>Led CFD development, design and manufacturing of the endplates. Louvres, a cutout, a 3D bubble, a 60° slant and a Gurney flap were each tested on their own in Star-CCM+ before going into the final design.</p>
-   <div class="scroll"><table>
-    <thead><tr><th>Configuration</th><th>CL</th><th>CD</th></tr></thead>
-    <tbody>
-     <tr><td>2024–25 endplates</td><td class="n">1.65</td><td class="n">0.78</td></tr>
-     <tr class="hi"><td>Final: slanted 60° with 3D bubble</td><td class="n">1.74</td><td class="n">0.80</td></tr>
-    </tbody></table></div>
-  </div>
- </div>
- <div class="seq" style="margin-top:28px"><div class="seq-h"><b>Louvre manufacturing</b><span>3D-printed mold, finished, then laid up and resin infused</span></div><ol><li><img src="img/seq/img_4468.jpg" alt="3D-printed louvre mold" loading="lazy"><span><i>1</i>Print</span></li><li><img src="img/seq/img_4484.jpg" alt="Body filler over the print lines" loading="lazy"><span><i>2</i>Bondo</span></li><li><img src="img/seq/img_4485.jpg" alt="Sanded and sealed mold surface" loading="lazy"><span><i>3</i>Sand &amp; seal</span></li><li><img src="img/seq/img_4495.jpg" alt="Carbon laid into the mold" loading="lazy"><span><i>4</i>Layup</span></li><li><img src="img/seq/img_4513.jpg" alt="Resin infusion setup with resin pot and bagged panels" loading="lazy" style="object-position:30% 50%"><span><i>5</i>Resin infusion</span></li><li><img src="img/seq/img_4524.jpg" alt="Louvre panel off the mold" loading="lazy"><span><i>6</i>Demold</span></li><li><img src="img/seq/oncar.webp" alt="Finished louvred carbon endplate with the number 92 on the rear wing of the car" loading="lazy" style="object-position:35% 50%"><span><i>7</i>On the car</span></li></ol></div>
- <a class="promo" href="aero/" style="margin-top:36px"><span><b>See the full aerodynamics portfolio</b><em>Every study behind these results, in detail.</em></span><i>Open ↗</i></a>
-</div></section>
-
-<section class="band" id="boeing"><div class="in">
- <div class="sec-h"><h2>Boeing / IAM Joint Programs</h2><p class="meta">Manufacturing Tech Prep II · Manufacturing Intern · Portland, OR · Jul – Aug 2025</p></div>
- <div class="two">
-  <div class="k4" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0">
-   <div><strong>0.011%</strong><span>Relative center-of-gravity error after balancing thrust and buoyancy</span></div>
-   <div><strong>40%</strong><span>Profit margin in the business case presented to managers</span></div>
-  </div>
-  <ul>
-   <li><b>Designed a rocket-engine boat</b> in CATIA and SolidWorks, combining CAD and simulation into manufacturable assemblies.</li>
-   <li><b>Calculated rocket thrust and buoyancy</b> to set the weight distribution.</li>
-   <li><b>Made machining drawings and manufacturing operations</b> using DFM/DFA principles, and machined parts on manual mills and lathes.</li>
-  </ul>
- </div>
- <h3>Machining</h3>
- <div class="seq land"><div class="seq-h"><b>Rocket-engine boat</b><span>Designed in CATIA and SolidWorks, machined in aluminum</span></div><ol><li><img src="img/boeing/b_0424.jpg" alt="Rocket-engine boat parts and drawings in CAD on a monitor" loading="lazy"><span><i>1</i>CAD and drawings</span></li><li><img src="img/boeing/b_0793.jpg" alt="Machined aluminum hull parts" loading="lazy"><span><i>2</i>Machined parts</span></li><li><img src="img/boeing/b_3064.jpg" alt="Finished, painted rocket-engine boat" loading="lazy"><span><i>3</i>Finished boat</span></li></ol></div>
- <div class="two">
-  <div class="seq"><div class="seq-h"><b>Hammer</b><span>Turned and knurled aluminum with brass faces</span></div><ol><li><img src="img/boeing/b_4152.jpg" alt="Hammer parts: knurled aluminum handle, aluminum head and brass faces" loading="lazy"><span><i>1</i>Machined parts</span></li><li><img src="img/boeing/b_4151.jpg" alt="Assembled hammer with aluminum head and brass faces" loading="lazy"><span><i>2</i>Assembled</span></li></ol></div>
-  <div class="seq"><div class="seq-h"><b>Milled part</b><span>Cut on a manual mill, then deburred</span></div><ol><li><img src="img/boeing/b_4183.jpg" alt="Part being milled from aluminum plate on a mill" loading="lazy"><span><i>1</i>Milling</span></li><li><img src="img/boeing/b_4200.jpg" alt="Deburring the milled part with a die grinder" loading="lazy"><span><i>2</i>Deburring</span></li><li><img src="img/boeing/b_4204.jpg" alt="Finished bat-shaped aluminum part" loading="lazy"><span><i>3</i>Finished</span></li></ol></div>
+ <h3 class="hl-h" id="work" style="margin-top:72px">Selected work</h3>
+ <div class="work">
+  <a href="aero/#front-wing"><div class="im"><img decoding="async" src="img/k_fw27.webp" srcset="img/k_fw27-800.webp 800w, img/k_fw27.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Carbon fiber render of the 2026–27 front wing" loading="lazy"></div><span class="k">01 · Formula SAE · Aerodynamics</span><b>Front wing, 2026–27 ↗</b><span class="n">CL 1.3 → <em>1.92</em> at a 47% aero balance target · CFD</span></a>
+  <a href="aero/#endplates"><div class="im"><img decoding="async" src="img/k_rw_c.webp" srcset="img/k_rw_c-800.webp 800w, img/k_rw_c.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Carbon fiber render of the 2025–26 rear wing with louvred endplates" loading="lazy"></div><span class="k">02 · Formula SAE · Aerodynamics</span><b>Rear wing endplates, 2025–26 ↗</b><span class="n">CL 1.65 → <em>1.74</em> · CFD, then built and run on the car</span></a>
+  <a href="blue-origin.html"><div class="im"><img decoding="async" src="img/bluemoon.webp" srcset="img/bluemoon-800.webp 800w, img/bluemoon.webp 860w" sizes="(max-width: 900px) 100vw, 1240px" alt="Mayank in front of a full-scale Blue Moon lunar lander model at Blue Origin" loading="lazy" style="object-position:50% 66%"></div><span class="k">03 · Blue Origin · Manufacturing engineering</span><b>Drill jig CAD automation</b><span class="n"><em>50%</em> less modeling time per jig · in production</span></a>
+  <a href="boeing.html"><div class="im"><img decoding="async" src="img/boeing/b_3064.webp" srcset="img/boeing/b_3064-800.webp 800w, img/boeing/b_3064.webp 1000w" sizes="(max-width: 700px) 60vw, 320px" alt="Finished, painted rocket-engine boat" loading="lazy"></div><span class="k">04 · Boeing · Manufacturing</span><b>Rocket-engine boat and machining</b><span class="n"><em>0.011%</em> center-of-gravity error · machined in aluminum</span></a>
  </div>
 </div></section>
 
@@ -265,10 +187,10 @@ nav a.nav-aero{background:#fff;color:#000}nav a.nav-aero:hover{color:#000;backgr
 
 <footer class="band" id="contact" style="padding-top:40px"><div class="in">
  <div class="fcols">
-  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="aero/">Aerodynamics portfolio ↗</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="https://linkedin.com/in/mayank-mohapatra-2839a6266">LinkedIn</a></li><li>mayank.moy@gmail.com</li><li><a href="resume.pdf">Resume (PDF)</a></li><li><a href="aero/">Aerodynamics portfolio ↗</a></li></ul></div>
   <div><h4>Education</h4><ul><li>B.S. Mechanical Engineering</li><li>University of Illinois Urbana-Champaign</li><li>GPA 3.98 · Dec 2028</li></ul></div>
-  <div><h4>Work</h4><ul><li><a href="#blue-origin">Blue Origin</a></li><li><a href="#aero">Illini Electric Motorsports</a></li><li><a href="#boeing">Boeing / IAM Joint Programs</a></li></ul></div>
-  <div><h4>More</h4><ul><li><a href="#skills">Skills</a></li><li><a href="aero/">Aerodynamics portfolio ↗</a></li></ul></div>
+  <div><h4>Work</h4><ul><li><a href="blue-origin.html">Blue Origin</a></li><li><a href="aero/">Illini Electric Motorsports ↗</a></li><li><a href="boeing.html">Boeing / IAM Joint Programs</a></li></ul></div>
+  <div><h4>More</h4><ul><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#work">All work</a></li><li><a href="aero/">Aerodynamics portfolio ↗</a></li></ul></div>
  </div>
  <div class="fbot"><span>Mayank Mohapatra</span><span>2026</span></div>
 </div></footer>

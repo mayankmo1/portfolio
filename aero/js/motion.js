@@ -6,6 +6,19 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = d.querySelector('header');
 
+  // Compact menu for phones
+  const nav = d.querySelector('nav');
+  if (nav) {
+    const btn = d.createElement('button');
+    btn.className = 'nav-btn'; btn.type = 'button'; btn.textContent = 'Menu';
+    btn.setAttribute('aria-expanded', 'false');
+    const setOpen = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    nav.appendChild(btn);
+  }
+
   const bar = d.createElement('div');
   bar.className = 'progress';
   bar.setAttribute('aria-hidden', 'true');
@@ -70,27 +83,26 @@
   // Rules draw left to right as their headings arrive
   d.querySelectorAll('.sec-h, h3').forEach(h => {
     const cells = h.matches('.sec-h') ? [...h.children] : [h];
-    gsap.fromTo(cells, { '--s': 0 }, { '--s': 1, duration: 1.4, ease, stagger: 0.12, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
-    gsap.from(cells, { y: 18, autoAlpha: 0, duration: 1, ease, stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    gsap.fromTo(cells, { '--s': 0 }, { '--s': 1, duration: 1, ease, stagger: 0.1, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    gsap.from(cells, { y: 12, autoAlpha: 0, duration: 0.8, ease, stagger: 0.06, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
   // Content blocks rise in as they enter, in reading order
   const inHero = el => el.closest('.hero, .cover, header');
   const blocks = [...d.querySelectorAll([
-    '.in > p', '.in > ul', '.callout', '.two > *', '.three > *', '.figs > div', '.k4 > div', '.flow li',
-    '.ul2 > *', '.seq li', '.promo', '.skills > div', '.fcols > div', '.in > table', '.in > .scroll', '.in > figure', '.wip .soft'
-  ].join(','))].filter(el => !inHero(el));
-  gsap.set(blocks, { autoAlpha: 0, y: 28 });
+    '.figs > div', '.k4 > div', '.seq li', '.promo', '.work > a', '.next', '.in > figure'
+].join(','))].filter(el => !inHero(el));
+  gsap.set(blocks, { autoAlpha: 0, y: 16 });
   ScrollTrigger.batch(blocks, {
     start: 'top 90%', once: true,
-    onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: 1.1, ease, stagger: 0.07, overwrite: true })
+    onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease, stagger: 0.06, overwrite: true })
   });
 
   // Images open from a slight inset, like a shutter
   d.querySelectorAll('figure img, .seq img').forEach(img => {
     if (inHero(img)) return;
-    gsap.fromTo(img, { clipPath: 'inset(6% 6% 6% 6%)', scale: 1.06 }, {
-      clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.5, ease,
+    gsap.fromTo(img, { clipPath: 'inset(3% 3% 3% 3%)', scale: 1.03 }, {
+      clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1, ease,
       scrollTrigger: { trigger: img, start: 'top 90%', once: true }
     });
   });
